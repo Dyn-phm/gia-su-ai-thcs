@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gia Sư AI THCS — Học Tốt Mọi Môn Lớp 6–9 (Miễn Phí 100%, Không Cần Token)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .thin-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .thin-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .msg-animate {
+      animation: fadeSlideUp 0.22s ease-out;
+    }
+    .typing-dot {
+      animation: bounceDot 1.2s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes bounceDot {
+      0%, 80%, 100% { transform: scale(0.75); opacity: 0.45; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ===================================================================== -->
+  <!-- HEADER: THƯƠNG HIỆU, CHỌN LỚP, PHONG CÁCH GIẢNG & AI NỘI BỘ MIỄN PHÍ -->
+  <!-- ===================================================================== -->
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Logo & Tiêu đề -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 via-blue-600 to-emerald-500 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-none">Gia Sư AI THCS</h1>
+            <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+              Miễn phí • 0 Token
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Giải thích đơn giản, dễ hiểu, chính xác 100% mọi môn Lớp 6–9</p>
+        </div>
+      </div>
+
+      <!-- Bộ điều khiển học tập -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Điểm sao học tập -->
+        <div id="xp-pill" title="Điểm sao tích lũy khi hỏi bài và làm đúng Quiz"
+          class="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
+          <span>⭐</span>
+          <span id="header-xp">0</span>
+        </div>
+
+        <!-- Chọn lớp -->
+        <label class="sr-only" for="grade-select">Chọn lớp học</label>
+        <select id="grade-select"
+          class="px-2.5 py-1.5 text-xs sm:text-sm font-semibold bg-slate-50 text-slate-700 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+          <option value="6">Lớp 6</option>
+          <option value="7">Lớp 7</option>
+          <option value="8">Lớp 8</option>
+          <option value="9">Lớp 9 (Thi vào 10)</option>
+        </select>
+
+        <!-- Chọn phong cách giảng -->
+        <label class="sr-only" for="style-select">Phong cách gia sư</label>
+        <select id="style-select"
+          class="px-2.5 py-1.5 text-xs sm:text-sm font-medium bg-slate-50 text-slate-700 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+          <option value="tutor">👩‍🏫 Cô giáo tận tâm</option>
+          <option value="friendly">🎓 Anh/Chị thủ khoa</option>
+          <option value="concise">⚡ Ôn thi siêu gọn</option>
+        </select>
+
+        <!-- Nút mở cài đặt AI Nội Bộ WebGPU (tùy chọn miễn phí) -->
+        <button id="btn-local-ai" type="button"
+          class="px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 transition-colors flex items-center gap-1.5">
+          <span id="local-ai-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="local-ai-label">AI Tức thì</span>
+        </button>
+
+        <!-- Làm mới cuộc trò chuyện -->
+        <button id="btn-reset-chat" type="button" title="Bắt đầu buổi học mới"
+          class="px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 rounded-xl transition-colors flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span class="hidden sm:inline">Học lại</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Thanh chọn môn học THCS -->
+    <div class="border-t border-slate-100 bg-slate-50/80">
+      <div id="subject-bar" class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto thin-scroll" role="group" aria-label="Chọn môn học THCS">
+        <!-- Render bằng JS -->
+      </div>
+    </div>
+
+    <!-- Thanh chuyển đổi nhanh trên điện thoại -->
+    <div class="lg:hidden border-t border-slate-200 bg-white px-3 py-1.5 flex gap-2">
+      <button id="mobile-tab-chat" type="button" class="flex-1 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white">💬 Hỏi Gia Sư</button>
+      <button id="mobile-tab-hub" type="button" class="flex-1 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600">🧰 Thư viện &amp; Luyện tập</button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- NỘI DUNG CHÍNH 2 CỘT: TRÁI (CHAT GIA SƯ) | PHẢI (GÓC HỌC TẬP THÔNG MINH) -->
+  <!-- ===================================================================== -->
+  <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+    <!-- CỘT TRÁI: KHUNG HỎI BÀI GIA SƯ AI -->
+    <section id="pane-chat" class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col h-[calc(100vh-195px)] lg:h-[calc(100vh-148px)] min-h-[520px] max-h-[760px] overflow-hidden">
+      <!-- Thanh trạng thái buổi học -->
+      <div class="px-4 py-2.5 bg-gradient-to-r from-indigo-50 via-sky-50 to-emerald-50 border-b border-slate-200/80 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+          <span id="status-banner-text" class="text-xs font-semibold text-slate-800 truncate">
+            Đang đồng hành cùng em • Lớp 6 • Tất cả môn
+          </span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-stop-speak" type="button" class="hidden px-2 py-0.5 text-[11px] font-semibold bg-rose-100 text-rose-700 rounded-md border border-rose-200 hover:bg-rose-200">
+            ⏹ Dừng đọc
+          </button>
+          <span id="turn-counter" class="text-[11px] font-mono font-semibold text-indigo-700 bg-white px-2 py-0.5 rounded-md border border-indigo-200">
+            0 câu hỏi
+          </span>
+        </div>
+      </div>
+
+      <!-- Khung tin nhắn -->
+      <div id="chat-messages" class="flex-1 overflow-y-auto p-3.5 sm:p-4 space-y-4 thin-scroll bg-slate-50/40">
+        <!-- Render bằng JS -->
+      </div>
+
+      <!-- Gợi ý câu hỏi nhanh theo đúng Lớp và Môn -->
+      <div class="px-3.5 py-2 bg-white border-t border-slate-100">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span id="quick-prompt-label" class="text-[11px] font-semibold text-slate-500">Gợi ý hỏi nhanh:</span>
+          <span class="text-[11px] text-slate-400 hidden sm:inline">Gõ bài toán, PTHH (vd <code class="text-indigo-600">Fe + O2 -> Fe3O4</code>) hoặc bất kỳ khái niệm nào</span>
+        </div>
+        <div id="quick-prompts" class="flex flex-wrap gap-1.5">
+          <!-- Render bằng JS -->
+        </div>
+      </div>
+
+      <!-- Thanh nhập câu hỏi + Micro giọng nói -->
+      <form id="chat-form" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+        <button id="btn-voice-input" type="button" title="Nói câu hỏi bằng giọng nói tiếng Việt"
+          class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:text-indigo-600 text-slate-500 transition-colors shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+          </svg>
+        </button>
+        <input id="chat-input" type="text" autocomplete="off"
+          placeholder="Hỏi gia sư bất kỳ bài nào (vd: Giải 2(x+3)=14, ƯCLN 24 và 36, Phân biệt ẩn dụ...)"
+          class="flex-1 px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all" />
+        <button id="btn-send" type="submit"
+          class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-sm font-semibold rounded-xl transition-all flex items-center gap-1.5 shrink-0 shadow-sm">
+          <span>Hỏi ngay</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- CỘT PHẢI: GÓC HỌC TẬP THÔNG MINH (THƯ VIỆN • GIẢI NHANH • QUIZ • SỔ TAY) -->
+    <section id="pane-hub" class="hidden lg:flex lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm flex-col h-[calc(100vh-195px)] lg:h-[calc(100vh-148px)] min-h-[520px] max-h-[760px] overflow-hidden">
+      <!-- 4 Tab học tập -->
+      <div class="grid grid-cols-4 border-b border-slate-200 bg-slate-50/90 p-1.5 gap-1">
+        <button type="button" data-hub-tab="library"
+          class="hub-tab py-2 px-1.5 text-[11px] sm:text-xs font-bold rounded-xl bg-white text-indigo-700 shadow-sm border border-slate-200/80 transition-all">
+          📚 Bài học
+        </button>
+        <button type="button" data-hub-tab="tools"
+          class="hub-tab py-2 px-1.5 text-[11px] sm:text-xs font-semibold rounded-xl text-slate-600 hover:text-slate-900 transition-all">
+          🧮 Giải nhanh
+        </button>
+        <button type="button" data-hub-tab="quiz"
+          class="hub-tab py-2 px-1.5 text-[11px] sm:text-xs font-semibold rounded-xl text-slate-600 hover:text-slate-900 transition-all">
+          🎯 Luyện Quiz
+        </button>
+        <button type="button" data-hub-tab="notebook"
+          class="hub-tab py-2 px-1.5 text-[11px] sm:text-xs font-semibold rounded-xl text-slate-600 hover:text-slate-900 transition-all">
+          ⭐ Sổ tay
+        </button>
+      </div>
+
+      <!-- Nội dung từng Tab -->
+      <div class="flex-1 overflow-y-auto p-3.5 sm:p-4 thin-scroll">
+
+        <!-- TAB 1: THƯ VIỆN BÀI HỌC CHUẨN LỚP 6–9 -->
+        <div id="hub-panel-library" class="space-y-3">
+          <div class="relative">
+            <input id="library-search" type="text" placeholder="Tìm nhanh kiến thức (không cần gõ dấu, vd: pytago, an du, quang hop)..."
+              class="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-slate-500">
+            <span id="library-count">Đang hiển thị tất cả bài học</span>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input id="library-grade-only" type="checkbox" class="rounded text-indigo-600 focus:ring-indigo-500" />
+              <span>Chỉ hiện Lớp đang chọn</span>
+            </label>
+          </div>
+          <div id="library-list" class="space-y-2">
+            <!-- Render bằng JS -->
+          </div>
+        </div>
+
+        <!-- TAB 2: CÔNG CỤ GIẢI NHANH CHÍNH XÁC 100% -->
+        <div id="hub-panel-tools" class="space-y-3.5 hidden">
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200/80 text-xs text-emerald-900 leading-relaxed">
+            <strong>⚡ Giải chính xác 100% — Không cần mạng:</strong> Nhập bài tập bên dưới, gia sư sẽ giải chi tiết từng bước và giải thích rõ mẹo tránh sai ngay ở khung chat!
+          </div>
+
+          <!-- Công cụ 1: Giải Toán (PT bậc 1, bậc 2, hệ 2 ẩn, biểu thức) -->
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold text-slate-800">📐 Giải Phương trình &amp; Biểu thức Toán</h3>
+              <span class="text-[10px] font-medium text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">Lớp 6–9</span>
+            </div>
+            <div class="flex gap-1.5">
+              <input id="tool-math-input" type="text" placeholder="Vd: 3(x - 2) = x + 8  hoặc  x^2 - 5x + 6 = 0"
+                class="flex-1 px-2.5 py-1.5 text-xs font-mono bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button id="tool-math-btn" type="button"
+                class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shrink-0">Giải</button>
+            </div>
+            <div class="flex flex-wrap gap-1">
+              <button type="button" data-fill-math="3(x - 2) = x + 8" class="fill-math-btn text-[10px] px-2 py-0.5 rounded bg-white border border-slate-200 hover:border-indigo-300 text-slate-600">Bậc 1</button>
+              <button type="button" data-fill-math="x^2 - 5x + 6 = 0" class="fill-math-btn text-[10px] px-2 py-0.5 rounded bg-white border border-slate-200 hover:border-indigo-300 text-slate-600">Bậc 2</button>
+              <button type="button" data-fill-math="2x + y = 5; x - y = 1" class="fill-math-btn text-[10px] px-2 py-0.5 rounded bg-white border border-slate-200 hover:border-indigo-300 text-slate-600">Hệ 2 ẩn</button>
+              <button type="button" data-fill-math="2/3 + 5/6" class="fill-math-btn text-[10px] px-2 py-0.5 rounded bg-white border border-slate-200 hover:border-indigo-300 text-slate-600">Phân số</button>
+            </div>
+          </div>
+
+          <!-- Công cụ 2: ƯCLN / BCNN / Thừa số nguyên tố -->
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold text-slate-800">🔢 Tìm ƯCLN, BCNN &amp; Thừa số nguyên tố</h3>
+              <span class="text-[10px] font-medium text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">Lớp 6</span>
+            </div>
+            <div class="flex gap-1.5">
+              <input id="tool-gcd-input" type="text" placeholder="Nhập 2 hoặc 3 số (vd: 24, 36 hoặc 18, 24, 30)"
+                class="flex-1 px-2.5 py-1.5 text-xs font-mono bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button id="tool-gcd-btn" type="button"
+                class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shrink-0">Tìm</button>
+            </div>
+          </div>
+
+          <!-- Công cụ 3: Cân bằng PTHH & Phân tử khối -->
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold text-slate-800">⚗️ Cân bằng PTHH &amp; Phân tử khối</h3>
+              <span class="text-[10px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">KHTN Hóa</span>
+            </div>
+            <div class="flex gap-1.5">
+              <input id="tool-chem-input" type="text" placeholder="Vd: Fe + O2 -> Fe3O4  hoặc  H2SO4"
+                class="flex-1 px-2.5 py-1.5 text-xs font-mono bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <button id="tool-chem-btn" type="button"
+                class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shrink-0">Xử lý</button>
+            </div>
+            <div class="flex flex-wrap gap-1">
+              <button type="button" data-fill-chem="Fe + O2 -> Fe3O4" class="fill-chem-btn text-[10px] px-2 py-0.5 rounded bg-white border border-slate-200 hover:border-emerald-300 text-slate-600">Fe + O₂</button>
+              <button type="button" data-fill-chem="Al + H2SO4 -> Al2(SO4)3 + H2" class="fill-chem-btn text-[10px] px-2 py-0.5 rounded bg-white border border-slate-200 hover:border-emerald-300 text-slate-600">Al + H₂SO₄</button>
+              <button type="button" data-fill-chem="Tính phân tử khối Ca(OH)2" class="fill-chem-btn text-[10px] px-2 py-0.5 rounded bg-white border border-slate-200 hover:border-emerald-300 text-slate-600">PTK Ca(OH)₂</button>
+            </div>
+          </div>
+
+          <!-- Công cụ 4: Tra động từ bất quy tắc Tiếng Anh -->
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold text-slate-800">🇬🇧 Tra Động từ bất quy tắc (70+ từ)</h3>
+              <span class="text-[10px] font-medium text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full">V1–V2–V3</span>
+            </div>
+            <input id="tool-verb-search" type="text" placeholder="Gõ động từ (vd: go, eat, write, mua, ăn)..."
+              class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <div id="tool-verb-list" class="max-h-44 overflow-y-auto thin-scroll divide-y divide-slate-200/70 bg-white rounded-lg border border-slate-200 text-xs">
+              <!-- Render bằng JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: LUYỆN TẬP QUIZ TƯƠNG TÁC -->
+        <div id="hub-panel-quiz" class="space-y-3.5 hidden">
+          <div class="p-3.5 rounded-xl bg-gradient-to-br from-violet-50 to-indigo-50 border border-indigo-200/80 flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-bold text-indigo-950">🎯 Kiểm tra nhanh 5 câu</h3>
+              <p id="quiz-subtitle" class="text-[11px] text-indigo-700 mt-0.5">Đề trộn tự động theo Lớp &amp; Môn đang chọn</p>
+            </div>
+            <button id="btn-new-quiz" type="button"
+              class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm shrink-0">
+              Tạo đề mới
+            </button>
+          </div>
+          <div id="quiz-container" class="space-y-3">
+            <!-- Render bằng JS -->
+          </div>
+        </div>
+
+        <!-- TAB 4: SỔ TAY ÔN TẬP & TIẾN ĐỘ CÁ NHÂN -->
+        <div id="hub-panel-notebook" class="space-y-4 hidden">
+          <!-- Thống kê học tập -->
+          <div class="grid grid-cols-3 gap-2">
+            <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200/80 text-center">
+              <div id="stat-xp" class="text-lg font-extrabold text-amber-700">0</div>
+              <div class="text-[10px] font-semibold text-amber-800">⭐ Điểm sao</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200/80 text-center">
+              <div id="stat-asked" class="text-lg font-extrabold text-indigo-700">0</div>
+              <div class="text-[10px] font-semibold text-indigo-800">💬 Câu đã hỏi</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200/80 text-center">
+              <div id="stat-quiz" class="text-lg font-extrabold text-emerald-700">0</div>
+              <div class="text-[10px] font-semibold text-emerald-800">✅ Quiz đúng</div>
+            </div>
+          </div>
+
+          <!-- Bài học đã lưu -->
+          <div class="space-y-2">
+            <h3 class="text-xs font-bold text-slate-800 flex items-center justify-between">
+              <span>🔖 Bài học đã lưu để ôn tập</span>
+              <span id="bookmark-count" class="text-[11px] font-mono text-slate-400">0</span>
+            </h3>
+            <div id="bookmarks-list" class="space-y-1.5">
+              <!-- Render bằng JS -->
+            </div>
+          </div>
+
+          <!-- Thẻ ghi nhớ cá nhân (tự thêm kiến thức của riêng em) -->
+          <div class="space-y-2.5 pt-2 border-t border-slate-200">
+            <h3 class="text-xs font-bold text-slate-800">📝 Thẻ ghi nhớ của riêng em</h3>
+            <form id="add-note-form" class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <input id="note-keyword" type="text" placeholder="Chủ đề / Từ khóa (vd: Công thức hình cầu)"
+                class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <textarea id="note-content" rows="2" placeholder="Cách hiểu ngắn gọn hoặc công thức em muốn nhớ..."
+                class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+              <button type="submit"
+                class="w-full py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-lg transition-colors">
+                + Lưu vào Sổ tay (Gia sư sẽ tự nhớ!)
+              </button>
+            </form>
+            <div id="custom-notes-list" class="space-y-1.5">
+              <!-- Render bằng JS -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL CẤU HÌNH CHẾ ĐỘ AI MIỄN PHÍ (TỨC THÌ VS AI NỘI BỘ WEBGPU)        -->
+  <!-- ===================================================================== -->
+  <div id="local-ai-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-indigo-600 to-emerald-600 text-white flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold">🧠 Bộ não AI Miễn phí (0 Token • 0 API Key)</h2>
+          <p class="text-xs text-indigo-100 mt-0.5">Chọn cách Gia Sư xử lý các câu hỏi mở của em</p>
+        </div>
+        <button id="btn-close-ai-modal" type="button" class="text-white/80 hover:text-white text-lg font-bold px-2">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4 text-xs sm:text-sm text-slate-700">
+        <!-- Chế độ 1: Mặc định -->
+        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
+          <div class="flex items-center justify-between">
+            <strong class="text-emerald-900">⚡ Chế độ 1: Gia Sư Tức Thì + Tra cứu mở (Đang bật sẵn)</strong>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">Khuyên dùng</span>
+          </div>
+          <p class="text-xs text-emerald-800 leading-relaxed">
+            Kết hợp <strong>Bộ giải Toán/Hóa/Lý/Anh chuẩn 100%</strong> + <strong>Kho 30+ chuyên đề Lớp 6–9</strong> + <strong>Tra cứu Wikipedia tiếng Việt miễn phí</strong> cho mọi khái niệm lịch sử, văn học, khoa học mở rộng. Chạy siêu nhanh trên mọi máy tính &amp; điện thoại!
+          </p>
+        </div>
+
+        <!-- Chế độ 2: AI Nội Bộ WebGPU -->
+        <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <strong class="text-indigo-950">🤖 Chế độ 2: Bật thêm AI Mô hình ngôn ngữ Nội bộ (WebGPU)</strong>
+            <span id="webgpu-support-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white border border-indigo-200 text-indigo-700">Đang kiểm tra...</span>
+          </div>
+          <p class="text-xs text-indigo-900/80 leading-relaxed">
+            Tải mô hình AI mã nguồn mở <strong>Qwen2.5</strong> chạy trực tiếp trên card đồ họa ngay trong trình duyệt — <strong>hoàn toàn miễn phí, không cần tài khoản hay Token</strong>. Hỗ trợ trả lời các câu hỏi mở (lập dàn ý văn mới, dịch câu tiếng Anh, giải thích bài tập tự luận bất kỳ).
+          </p>
+
+          <div class="flex items-center gap-2">
+            <label for="webllm-model-select" class="text-xs font-semibold text-slate-700 shrink-0">Chọn mô hình:</label>
+            <select id="webllm-model-select" class="flex-1 px-2.5 py-1.5 text-xs bg-white border border-indigo-200 rounded-lg">
+              <option value="Qwen2.5-0.5B-Instruct-q4f16_1-MLC">Qwen2.5 0.5B (Siêu nhẹ ~400 MB — Tải nhanh)</option>
+              <option value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC" selected>Qwen2.5 1.5B (Thông minh hơn ~1.1 GB — Khuyên dùng)</option>
+            </select>
+          </div>
+
+          <!-- Thanh tiến trình tải -->
+          <div id="webllm-progress-wrap" class="hidden space-y-1.5">
+            <div class="w-full h-2 bg-indigo-100 rounded-full overflow-hidden">
+              <div id="webllm-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="webllm-progress-text" class="text-[11px] font-mono text-indigo-800">Đang khởi tạo...</p>
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <button id="btn-enable-webllm" type="button"
+              class="flex-1 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs font-bold rounded-xl transition-colors">
+              🚀 Tải &amp; Bật AI Nội Bộ (Miễn phí 0đ)
+            </button>
+            <button id="btn-disable-webllm" type="button"
+              class="hidden px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold rounded-xl">
+              Tắt AI Nội Bộ
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-500">
+            * Lưu ý: Chỉ tải 1 lần đầu tiên (sau đó trình duyệt tự lưu cache để chạy ngoại tuyến). Các phép tính Toán/Hóa/Lý vẫn luôn được Bộ giải chuẩn kiểm chứng để đảm bảo chính xác 100%!
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    Thông báo
+  </div>
+
+  <!-- Nạp các module nội bộ (Hoạt động mượt kể cả khi mở trực tiếp bằng file://) -->
+  <script src="js/solvers.js"></script>
+  <script src="js/knowledge-base.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
